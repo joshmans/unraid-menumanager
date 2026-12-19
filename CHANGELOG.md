@@ -1,5 +1,9 @@
 # Menu Manager
 
+## 2026.12.19
+
+- **The package no longer touches system folders.** Earlier releases also stored entries for `/usr`, `/usr/local`, `/usr/local/emhttp` and `/usr/local/emhttp/plugins`, owned by the build machine's user, so installing one changed who owns those folders on the server. The package now holds only the plugin's own folder, owned by root, and the build refuses to produce one that holds anything else. If an earlier version changed them on your server they stay that way until the next reboot, or run `chown root:root /usr /usr/local /usr/local/emhttp /usr/local/emhttp/plugins` once.
+
 ## 2026.09.25
 
 - Security: the settings endpoint now only accepts changes sent as a POST (which carries Unraid's CSRF token). Before, a plain link opened while you were logged in to the Unraid web interface could reset your layout or switch off the unified page. Loading the settings page is unchanged.
